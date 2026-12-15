@@ -8,6 +8,10 @@ Please choose versions by [Semantic Versioning](http://semver.org/).
 * MINOR version when you add functionality in a backwards-compatible manner, and
 * PATCH version when you make backwards-compatible bug fixes.
 
+## Unreleased
+
+- chore: bump the pinned Go toolchain from 1.27.3 to 1.27.5. The image installs Go from `go.dev/dl` via `ARG GO_VERSION`, so this pin decides the toolchain every consumer container builds with; the companion change is the dark-factory `DefaultContainerImage` pin, which follows this release.
+
 ## v0.18.0
 
 - feat: `make build` resolves `BUILD_TARGET` from a bounded sun probe - sun when reachable, local docker as the fallback. An explicit `BUILD_TARGET` always wins, and the decision prints at parse time so it is visible under `make -n`
