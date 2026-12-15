@@ -8,7 +8,7 @@ Please choose versions by [Semantic Versioning](http://semver.org/).
 * MINOR version when you add functionality in a backwards-compatible manner, and
 * PATCH version when you make backwards-compatible bug fixes.
 
-## Unreleased
+## v0.18.1
 
 - chore: bump the pinned Go toolchain from 1.27.3 to 1.27.5. The image installs Go from `go.dev/dl` via `ARG GO_VERSION`, so this pin decides the toolchain every consumer container builds with; the companion change is the dark-factory `DefaultContainerImage` pin, which follows this release.
 
