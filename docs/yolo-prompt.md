@@ -12,7 +12,7 @@ Both arguments are required.
 
 | Arg | Meaning | Examples |
 |---|---|---|
-| `<project-path>` | Project directory (must be inside a git repo) | `~/Documents/workspaces/my-app`, `.` |
+| `<project-path>` | Project directory (must be inside a git repo) | `~/code/my-app`, `.` |
 | `<prompt-number-or-name>` | Prompt identifier — number prefix OR name slug | `001`, `implement-cli`, `042` |
 
 ## How it works
@@ -82,10 +82,10 @@ See `docs/yolo-run.md` for the full reference.
 
 ```bash
 # By number prefix
-./scripts/yolo-prompt.sh ~/Documents/workspaces/vault-cli 001
+./scripts/yolo-prompt.sh ~/code/vault-cli 001
 
 # By name slug
-./scripts/yolo-prompt.sh ~/Documents/workspaces/vault-cli implement-cli
+./scripts/yolo-prompt.sh ~/code/vault-cli implement-cli
 
 # Current directory (relative path)
 ./scripts/yolo-prompt.sh . 042

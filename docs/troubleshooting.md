@@ -95,7 +95,7 @@ docker kill "$(cat .yolo-lock)" 2>/dev/null && rm .yolo-lock
 docker ps --filter ancestor=bborbe/claude-yolo:latest -q | xargs -r docker kill
 ```
 
-Then sweep `.yolo-lock` files: `find ~/Documents/workspaces -name .yolo-lock -delete` (or narrower).
+Then sweep `.yolo-lock` files: `find ~/code -name .yolo-lock -delete` (or narrower).
 
 ## When all else fails
 

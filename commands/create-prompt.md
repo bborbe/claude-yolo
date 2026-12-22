@@ -16,7 +16,7 @@ Prompts are stored at the **git root** of the target project: `{git_root}/prompt
 
 **Project discovery steps:**
 1. Infer target project from task description (service names, paths, keywords)
-2. Search `~/Documents/workspaces/` for matching directories
+2. Search `~/code/` for matching directories
 3. Find git root: `git -C {match} rev-parse --show-toplevel`
 4. If ambiguous (multiple matches) → ask user to pick
 5. If no match → ask user for project path
@@ -62,9 +62,9 @@ IF $ARGUMENTS contains a task description:
 
 1. Extract project hints from task description (service names, paths, technology keywords)
 2. Search for matches:
-   - `ls ~/Documents/workspaces/` for top-level repos
+   - `ls ~/code/` for top-level repos
    - If task mentions a subdirectory (e.g., "notification service"), search deeper
-   - Use Bash: `find ~/Documents/workspaces -maxdepth 3 -name "*.go" -path "*notification*" 2>/dev/null | head -5` or similar
+   - Use Bash: `find ~/code -maxdepth 3 -name "*.go" -path "*notification*" 2>/dev/null | head -5` or similar
 3. Find git root of matched path:
    - `git -C {matched_path} rev-parse --show-toplevel`
 4. If multiple matches → use AskUserQuestion to let user pick
@@ -72,8 +72,8 @@ IF $ARGUMENTS contains a task description:
 6. Store as `$PROJECT_ROOT` for use in save step
 
 **Example flows:**
-- "add retry to notification service" → find `trading/core/signal/notification/` → git root = `~/Documents/workspaces/trading`
-- "update netcup-dns config" → find `~/Documents/workspaces/netcup-dns` → git root = `~/Documents/workspaces/netcup-dns`
+- "add retry to notification service" → find `trading/core/signal/notification/` → git root = `~/code/trading`
+- "update netcup-dns config" → find `~/code/netcup-dns` → git root = `~/code/netcup-dns`
 - "refactor backup job" → multiple matches → ask user
 </project_discovery>
 
@@ -252,7 +252,7 @@ Output Format:
 2. Save to: `$PROJECT_ROOT/prompts/[number]-[descriptive-name].md`
    - Number format: 001, 002, 003, etc. (check existing files in $PROJECT_ROOT/prompts/ to determine next number)
    - Name format: lowercase, hyphen-separated, max 5 words describing the task
-   - Example: `~/Documents/workspaces/trading/prompts/001-add-retry-notification.md`
+   - Example: `~/code/trading/prompts/001-add-retry-notification.md`
 3. File should contain ONLY the prompt, no explanations or metadata
 
 <prompt_patterns>

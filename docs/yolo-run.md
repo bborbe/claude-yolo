@@ -119,19 +119,19 @@ If you accidentally detach, reattach with `docker attach <container-id>` (the ID
 ./scripts/yolo-run.sh
 
 # Interactive, specific project
-./scripts/yolo-run.sh ~/Documents/workspaces/my-app
+./scripts/yolo-run.sh ~/code/my-app
 
 # One-shot inline prompt
 ./scripts/yolo-run.sh "add logging middleware"
 
 # One-shot from file
-./scripts/yolo-run.sh ~/Documents/workspaces/my-app "$(cat task-spec.md)"
+./scripts/yolo-run.sh ~/code/my-app "$(cat task-spec.md)"
 
 # Alternative API provider (MiniMax)
 ANTHROPIC_BASE_URL=https://api.minimax.io/anthropic \
 ANTHROPIC_AUTH_TOKEN=$MINIMAX_TOKEN \
 ANTHROPIC_MODEL=MiniMax-M3-highspeed \
-  ./scripts/yolo-run.sh ~/Documents/workspaces/my-app "fix the failing test"
+  ./scripts/yolo-run.sh ~/code/my-app "fix the failing test"
 ```
 
 ## Related

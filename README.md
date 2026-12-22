@@ -91,7 +91,7 @@ Saves to: `{project}/prompts/001-description.md`
 
 **2. Execute with YOLO**:
 ```bash
-./scripts/yolo-prompt.sh ~/Documents/workspaces/my-app 001
+./scripts/yolo-prompt.sh ~/code/my-app 001
 ```
 
 **3. Press Enter** at prompt dialog (current limitation)
@@ -122,7 +122,7 @@ Start an interactive Claude Code session in auto-approve mode:
 ./scripts/yolo-run.sh
 
 # From specific project
-./scripts/yolo-run.sh ~/Documents/workspaces/my-app
+./scripts/yolo-run.sh ~/code/my-app
 
 # From subdirectory (auto-detects git root)
 cd src/api/client
@@ -144,7 +144,7 @@ Execute a prompt and exit automatically:
 ./scripts/yolo-run.sh "implement OAuth2 login with JWT tokens"
 
 # Prompt for specific project
-./scripts/yolo-run.sh ~/Documents/workspaces/my-app "add user authentication"
+./scripts/yolo-run.sh ~/code/my-app "add user authentication"
 
 # Multi-line prompt
 ./scripts/yolo-run.sh "$(cat <<'EOF'
@@ -185,15 +185,15 @@ EOF
 ```bash
 # Interactive mode
 ./scripts/yolo-run.sh                                    # Current project
-./scripts/yolo-run.sh ~/Documents/workspaces/my-app     # Specific project
+./scripts/yolo-run.sh ~/code/my-app     # Specific project
 
 # One-shot mode
 ./scripts/yolo-run.sh "add logging middleware"                              # Current project
-./scripts/yolo-run.sh ~/Documents/workspaces/my-app "refactor auth module"  # Specific project
+./scripts/yolo-run.sh ~/code/my-app "refactor auth module"  # Specific project
 
 # From task file
-TASK=$(cat ~/Documents/Obsidian/Personal/24\ Tasks/Build\ Feature.md)
-./scripts/yolo-run.sh ~/Documents/workspaces/my-app "$TASK"
+TASK=$(cat ~/vaults/private-personal/24\ Tasks/Build\ Feature.md)
+./scripts/yolo-run.sh ~/code/my-app "$TASK"
 ```
 
 ### Prompt Execution Script
@@ -209,10 +209,10 @@ Executes a specific prompt from the project's `prompts/` directory via `/run-pro
 **Examples:**
 ```bash
 # By number
-./scripts/yolo-prompt.sh ~/Documents/workspaces/my-app 001
+./scripts/yolo-prompt.sh ~/code/my-app 001
 
 # By name
-./scripts/yolo-prompt.sh ~/Documents/workspaces/my-app implement-cli
+./scripts/yolo-prompt.sh ~/code/my-app implement-cli
 ```
 
 **Requires:** [claude-yolo-plugin](https://github.com/bborbe/claude-yolo-plugin) installed in `~/.claude-yolo/commands/`
@@ -225,7 +225,7 @@ For advanced usage:
 docker run -it --rm \
   --cap-add=NET_ADMIN --cap-add=NET_RAW \
   -e "YOLO_PROMPT=your prompt here" \
-  -v ~/Documents/workspaces/my-app:/workspace \
+  -v ~/code/my-app:/workspace \
   -v ~/.claude-yolo:/home/node/.claude \
   -v ~/go/pkg:/home/node/go/pkg \
   claude-yolo
