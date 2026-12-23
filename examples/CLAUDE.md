@@ -16,8 +16,8 @@ You are running in an isolated Docker container with `--dangerously-skip-permiss
 
 **Code Quality:**
 - Check project CLAUDE.md for specific patterns
-- For Go: Read `~/Documents/workspaces/coding/docs/go-*.md`
-- For Python: Read `~/Documents/workspaces/coding/docs/python-*.md`
+- For Go: Read `~/code/coding/docs/go-*.md`
+- For Python: Read `~/code/coding/docs/python-*.md`
 - Follow established patterns in the codebase
 
 ## Workflow
